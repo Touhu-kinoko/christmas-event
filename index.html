@@ -156,17 +156,12 @@ footer {
   main { padding: 15px; }
 }
 </style>
+
 </head>
 
-
-<div class="card">
-  <strong>VISITORS</strong>
-  <span id="stats">読み込み中...</span>
-</div>
-
-<script data-goatcounter="https://touhukinoko.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
 <body>
+</body>
+
 
 <header>
   <p>❄ 2026 CHRISTMAS ONLINE EVENT ❄</p>
@@ -196,11 +191,13 @@ footer {
     <p><strong>参加費：</strong>無料</p>
   </div>
 
-  <div class="card">
-    <strong>VISITORS</strong>
-    <p>ご来場ありがとうございます。</p>
-    <div id="visitor-count">アクセス数は準備中です</div>
-  </div>
+ 
+<div class="card">
+  <strong>VISITORS</strong>
+  <p>ご来場ありがとうございます。</p>
+  <div id="visitor-count">読み込み中...</div>
+</div>
+
 </section>
 
 <section id="members">
@@ -375,7 +372,25 @@ supabase
   .subscribe();
 
 loadComments();
+
+<!-- GoatCounter アクセス計測 -->
+<script
+  data-goatcounter="https://touhukinoko.goatcounter.com/count"
+  async
+  src="https://gc.zgo.at/count.js">
 </script>
 
-</body>
-</html>
+<!-- 来場カウンター表示 -->
+<script>
+  window.addEventListener('load', function () {
+    if (window.goatcounter && window.goatcounter.visit_count) {
+      window.goatcounter.visit_count({
+        append: '#visitor-count',
+        path: 'TOTAL'
+      });
+    } else {
+      document.getElementById('visitor-count').textContent =
+        'カウンターを読み込めませんでした';
+    }
+  });
+</script>
